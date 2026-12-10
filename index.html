@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna Bracelet - Toko Gelang Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">Luna<span>Bracelet.</span></a>
+
+            <ul class="nav-menu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#about">Tentang Kami</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+
+            <!-- AKUN PENGGUNA -->
+            <div class="account-area">
+                <button class="auth-btn" id="login-open-btn"
+                    onclick="openAuth('login')">
+                    Login
+                </button>
+
+                <span id="user-email" hidden></span>
+
+                <button class="auth-btn" id="logout-btn"
+                    onclick="logout()" hidden>
+                    Logout
+                </button>
+
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛒 Keranjang
+                    <span id="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-label">BEAUTY IN EVERY DETAIL</span>
+
+            <h1>
+                Percantik Gayamu
+                dengan Gelang
+                <span>Favoritmu.</span>
+            </h1>
+
+            <p>
+                Temukan koleksi gelang cantik dengan desain
+                unik dan elegan untuk melengkapi setiap
+                penampilanmu.
+            </p>
+
+            <a href="#products" class="btn">Belanja Sekarang</a>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800"
+                alt="Koleksi aksesoris gelang">
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="features">
+        <div class="feature">
+            <span>💎</span>
+            <h3>Desain Elegan</h3>
+            <p>Model cantik dan kekinian.</p>
+        </div>
+
+        <div class="feature">
+            <span>🎀</span>
+            <h3>Kualitas Pilihan</h3>
+            <p>Produk pilihan untukmu.</p>
+        </div>
+
+        <div class="feature">
+            <span>📦</span>
+            <h3>Belanja Mudah</h3>
+            <p>Pemesanan praktis dan cepat.</p>
+        </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="products" id="products">
+
+        <div class="section-title">
+            <span>OUR COLLECTION</span>
+            <h2>Koleksi Gelang Kami</h2>
+            <p>Temukan gelang favorit untuk melengkapi gayamu.</p>
+        </div>
+
+        <!-- PENCARIAN -->
+        <div class="filter-area">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Cari nama gelang..."
+                oninput="renderProducts()">
+
+            <select id="category-filter" onchange="renderProducts()">
+                <option value="Semua">Semua Kategori</option>
+                <option value="Manik-manik">Manik-manik</option>
+                <option value="Gelang Mutiara">Gelang Mutiara</option>
+                <option value="Gelang Fashion">Gelang Fashion</option>
+                <option value="Gelang Couple">Gelang Couple</option>
+            </select>
+        </div>
+
+        <div class="product-container" id="product-container">
+            <!-- Produk ditampilkan melalui JavaScript -->
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700"
+                alt="Aksesoris gelang">
+        </div>
+
+        <div class="about-content">
+            <span>ABOUT LUNA BRACELET</span>
+            <h2>Tampil Cantik dengan Sentuhan Aksesoris</h2>
+
+            <p>
+                Luna Bracelet adalah toko online yang menyediakan
+                berbagai pilihan gelang dengan desain menarik,
+                modern, dan elegan. Kami menghadirkan koleksi
+                gelang untuk menemani berbagai aktivitas dan
+                momen spesialmu.
+            </p>
+
+            <a href="#products" class="btn">Lihat Koleksi</a>
+        </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="contact" id="contact">
+        <span>CONTACT US</span>
+        <h2>Hubungi Luna Bracelet</h2>
+        <p>Ingin bertanya atau melakukan pemesanan?</p>
+
+        <a href="https://wa.me/6281234567890" target="_blank">
+            Hubungi WhatsApp
+        </a>
+    </section>
+
+    <!-- MODAL LOGIN DAN REGISTER -->
+    <div class="auth-overlay" id="auth-overlay"
+         onclick="closeAuth(event)">
+
+        <div class="auth-modal" onclick="event.stopPropagation()">
+
+            <button class="auth-close" onclick="closeAuth()">
+                &times;
+            </button>
+
+            <h2 id="auth-title">Selamat Datang!</h2>
+
+            <p id="auth-description">
+                Login untuk melanjutkan belanja.
+            </p>
+
+            <form id="auth-form">
+
+                <label for="auth-email">Email</label>
+
+                <input
+                    type="email"
+                    id="auth-email"
+                    placeholder="Masukkan email"
+                    autocomplete="email"
+                    required>
+
+                <label for="auth-password">Password</label>
+
+                <input
+                    type="password"
+                    id="auth-password"
+                    placeholder="Masukkan password"
+                    minlength="6"
+                    autocomplete="current-password"
+                    required>
+
+                <button type="submit" id="auth-submit-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="auth-message" role="status"></p>
+
+            <div class="auth-switch">
+                <span id="auth-switch-text">
+                    Belum punya akun?
+                </span>
+
+                <button type="button"
+                    id="auth-switch-btn"
+                    onclick="switchAuthMode()">
+                    Daftar sekarang
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- KERANJANG -->
+    <div class="cart-overlay" id="cart-overlay"
+         onclick="toggleCart()"></div>
+
+    <aside class="cart-panel" id="cart-panel">
+
+        <div class="cart-header">
+            <h2>Keranjang Belanja</h2>
+            <button onclick="toggleCart()">✕</button>
+        </div>
+
+        <div id="cart-items">
+            <p class="empty-cart">Keranjang masih kosong.</p>
+        </div>
+
+        <div class="cart-footer">
+
+            <div class="total">
+                <span>Total Belanja</span>
+                <strong id="cart-total">Rp0</strong>
+            </div>
+
+            <button class="checkout-btn" onclick="checkout()">
+                Checkout Sekarang
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>Luna<span>Bracelet.</span></h2>
+        <p>Temukan keindahan dalam setiap detail.</p>
+
+        <p class="copyright">
+            © 2026 Luna Bracelet. All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+
